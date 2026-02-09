@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ph_payroll_sss_table_manager,access_ph_payroll_sss_table_manager,model_ph_payroll_sss_table,account.group_account_manager,1,1,1,1

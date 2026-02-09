@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="structure_type_regular" model="ph.payroll.structure.type">
+        <field name="name">Regular Pay</field>
+        <field name="code">REGULAR</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="structure_type_monthly" model="ph.payroll.structure.type">
+        <field name="name">Monthly</field>
+        <field name="code">MONTHLY</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- A default PH monthly structure using the seeded PH rules -->
+    <record id="structure_ph_monthly" model="ph.payroll.structure">
+        <field name="name">PH Monthly Payroll</field>
+        <field name="code">PH_MONTHLY</field>
+        <field name="sequence">10</field>
+        <field name="structure_type_id" ref="structure_type_monthly"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="rule_ids" eval="[(6, 0, [
+            ref('rule_basic_salary'),
+            ref('rule_gross_salary'),
+            ref('rule_sss_employee'),
+            ref('rule_sss_employer'),
+            ref('rule_philhealth_employee'),
+            ref('rule_philhealth_employer'),
+            ref('rule_pagibig_employee'),
+            ref('rule_pagibig_employer'),
+            ref('rule_withholding_tax'),
+            ref('rule_net_salary')
+        ])]"/>
+    </record>
+
+    <record id="structure_regular_pay" model="ph.payroll.structure">
+        <field name="name">Regular Pay</field>
+        <field name="code">REGULAR_PAY</field>
+        <field name="sequence">5</field>
+        <field name="structure_type_id" ref="structure_type_regular"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="rule_ids" eval="[(6, 0, [
+            ref('rule_basic_salary'),
+            ref('rule_gross_salary'),
+            ref('rule_sss_employee'),
+            ref('rule_sss_employer'),
+            ref('rule_philhealth_employee'),
+            ref('rule_philhealth_employer'),
+            ref('rule_pagibig_employee'),
+            ref('rule_pagibig_employer'),
+            ref('rule_withholding_tax'),
+            ref('rule_net_salary')
+        ])]"/>
+    </record>
+</odoo>

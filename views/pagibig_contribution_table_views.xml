@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_pagibig_table_list" model="ir.ui.view">
+        <field name="name">ph.payroll.pagibig.table.list</field>
+        <field name="model">ph.payroll.pagibig.table</field>
+        <field name="arch" type="xml">
+            <list string="Pag-IBIG Contribution Table" default_order="effective_date desc, salary_from asc">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="effective_date"/>
+                <field name="salary_from"/>
+                <field name="salary_to"/>
+                <field name="employee_contribution"/>
+                <field name="employer_contribution"/>
+                <field name="total_contribution"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_pagibig_table_form" model="ir.ui.view">
+        <field name="name">ph.payroll.pagibig.table.form</field>
+        <field name="model">ph.payroll.pagibig.table</field>
+        <field name="arch" type="xml">
+            <form string="Pag-IBIG Contribution Table">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="effective_date"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="salary_from"/>
+                            <field name="salary_to"/>
+                        </group>
+                    </group>
+                    <group string="Contributions">
+                        <group>
+                            <field name="employee_contribution"/>
+                            <field name="employer_contribution"/>
+                            <field name="total_contribution" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_pagibig_table_search" model="ir.ui.view">
+        <field name="name">ph.payroll.pagibig.table.search</field>
+        <field name="model">ph.payroll.pagibig.table</field>
+        <field name="arch" type="xml">
+            <search string="Pag-IBIG Contribution Table">
+                <field name="company_id"/>
+                <field name="effective_date"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_pagibig_table" model="ir.actions.act_window">
+        <field name="name">Pag-IBIG Contribution Table</field>
+        <field name="res_model">ph.payroll.pagibig.table</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Pag-IBIG salary brackets with employee/employer shares.
+            </p>
+        </field>
+    </record>
+</odoo>

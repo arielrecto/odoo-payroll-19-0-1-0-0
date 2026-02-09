@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_offcycle_payslip_wizard_form" model="ir.ui.view">
+        <field name="name">ph.payroll.offcycle.payslip.wizard.form</field>
+        <field name="model">ph.payroll.offcycle.payslip.wizard</field>
+        <field name="arch" type="xml">
+            <form string="New Off-Cycle">
+                <group>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="employee_id"/>
+                        <field name="structure_id"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="compute_after_create"/>
+                </group>
+                <footer>
+                    <button name="action_create_payslip" type="object" string="Create" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_offcycle_payslip_wizard" model="ir.actions.act_window">
+        <field name="name">New Off-Cycle</field>
+        <field name="res_model">ph.payroll.offcycle.payslip.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

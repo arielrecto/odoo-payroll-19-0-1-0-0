@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_employee_form_payroll_ph_contract_overview" model="ir.ui.view">
+        <field name="name">hr.employee.form.payroll.ph.contract.overview</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority" eval="120"/>
+        <field name="arch" type="xml">
+            <!-- Replace Payroll tab content to avoid duplicate Contract Overview blocks -->
+            <xpath expr="//page[contains(@name, 'payroll') and @name != 'ph_payroll']/*" position="replace">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_open_ph_payroll_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                        <field name="ph_payroll_contract_count" widget="statinfo" string="Contracts"/>
+                    </button>
+                </div>
+
+                <separator string="Contract Overview"/>
+
+                <group>
+                    <group>
+                        <button name="action_load_ph_payroll_contract_template" type="object" string="Load a Template" class="btn-secondary"/>
+                        <button name="action_new_ph_payroll_contract" type="object" string="New Contract" class="btn-link"/>
+                    </group>
+                    <group/>
+                </group>
+
+                <group>
+                    <group>
+                        <field name="ph_payroll_current_contract_id" string="Contract" readonly="1"/>
+                        <field name="ph_payroll_contract_date_start" readonly="1"/>
+                        <field name="ph_payroll_contract_date_end" readonly="1"/>
+                        <field name="ph_payroll_employment_type_id" readonly="1"/>
+                        <field name="ph_payroll_contract_type_id" readonly="1"/>
+                        <field name="ph_payroll_pay_category_id" readonly="1"/>
+                    </group>
+                    <group string="Wage">
+                        <field name="ph_payroll_contract_wage_type" readonly="1"/>
+                        <field name="ph_payroll_contract_wage" readonly="1"/>
+                    </group>
+                </group>
+
+                <separator string="Employer Costs"/>
+                <group>
+                    <group>
+                        <field name="ph_payroll_yearly_cost" readonly="1"/>
+                        <field name="ph_payroll_monthly_cost" readonly="1"/>
+                        <field name="ph_payroll_wage_on_signature" readonly="1"/>
+                    </group>
+                    <group/>
+                </group>
+
+                <separator string="Schedule"/>
+                <group>
+                    <group>
+                        <field name="ph_payroll_work_entry_source" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="resource_calendar_id" string="Working Hours"/>
+                    </group>
+                </group>
+
+                <group>
+                    <group string="Retirement Plans">
+                        <field name="ph_payroll_retirement_401k_percent" readonly="1"/>
+                        <field name="ph_payroll_retirement_matching_percent" readonly="1"/>
+                        <field name="ph_payroll_retirement_matching_yearly_cap_percent" readonly="1"/>
+                    </group>
+                    <group string="Health Benefits">
+                        <field name="ph_payroll_benefit_medical" readonly="1"/>
+                        <field name="ph_payroll_benefit_dental" readonly="1"/>
+                        <field name="ph_payroll_benefit_vision" readonly="1"/>
+                        <field name="ph_payroll_benefit_fsa" readonly="1"/>
+                        <field name="ph_payroll_benefit_fsa_dependent_care" readonly="1"/>
+                        <field name="ph_payroll_benefit_hsa" readonly="1"/>
+                    </group>
+                </group>
+
+                <group>
+                    <group string="Post-Tax Deductions">
+                        <field name="ph_payroll_post_tax_roth_401k_percent" readonly="1"/>
+                    </group>
+                    <group string="Other Benefits">
+                        <field name="ph_payroll_other_benefit_commuter" readonly="1"/>
+                    </group>
+                </group>
+
+                <separator string="Government IDs"/>
+                <group>
+                    <group>
+                        <field name="ph_tin"/>
+                        <field name="ph_sss_no"/>
+                        <field name="ph_philhealth_no"/>
+                        <field name="ph_pagibig_no"/>
+                    </group>
+                    <group/>
+                </group>
+
+                <separator string="Mandates"/>
+                <group>
+                    <group>
+                        <field name="ph_payroll_apply_sss"/>
+                        <field name="ph_payroll_apply_philhealth"/>
+                        <field name="ph_payroll_apply_pagibig"/>
+                        <field name="ph_payroll_tax_status"/>
+                        <field name="ph_monthly_wage"/>
+                    </group>
+                    <group/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

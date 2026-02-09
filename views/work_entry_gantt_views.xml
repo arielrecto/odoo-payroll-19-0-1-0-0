@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_work_entry_gantt" model="ir.ui.view">
+        <field name="name">ph.payroll.work.entry.gantt</field>
+        <field name="model">ph.payroll.work.entry</field>
+        <field name="arch" type="xml">
+            <gantt string="Work Entries" date_start="date_start" date_stop="date_stop" default_group_by="employee_id" color="type_id" default_scale="month" decoration-secondary="state != 'validated'">
+                <field name="employee_id"/>
+                <field name="type_id"/>
+                <field name="kind"/>
+                <field name="state"/>
+                <field name="duration_hours"/>
+                <field name="note"/>
+                <field name="source_ref"/>
+            </gantt>
+        </field>
+    </record>
+</odoo>

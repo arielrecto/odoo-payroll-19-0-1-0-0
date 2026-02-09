@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Salary Rule Categories -->
+    <record id="rule_category_basic" model="ph.payroll.rule.category">
+        <field name="name">Basic Salary</field>
+        <field name="code">BASIC</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="rule_category_allowance" model="ph.payroll.rule.category">
+        <field name="name">Allowances</field>
+        <field name="code">ALW</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="rule_category_gross" model="ph.payroll.rule.category">
+        <field name="name">Gross Salary</field>
+        <field name="code">GROSS</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="rule_category_sss" model="ph.payroll.rule.category">
+        <field name="name">SSS</field>
+        <field name="code">SSS</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="rule_category_philhealth" model="ph.payroll.rule.category">
+        <field name="name">PhilHealth</field>
+        <field name="code">PHILHEALTH</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="rule_category_pagibig" model="ph.payroll.rule.category">
+        <field name="name">Pag-IBIG</field>
+        <field name="code">PAGIBIG</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="rule_category_tax" model="ph.payroll.rule.category">
+        <field name="name">Withholding Tax</field>
+        <field name="code">TAX</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <record id="rule_category_deduction" model="ph.payroll.rule.category">
+        <field name="name">Other Deductions</field>
+        <field name="code">DED</field>
+        <field name="sequence">80</field>
+    </record>
+
+    <record id="rule_category_net" model="ph.payroll.rule.category">
+        <field name="name">Net Salary</field>
+        <field name="code">NET</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <!-- Sample Salary Rules -->
+    <record id="rule_basic_salary" model="ph.payroll.rule">
+        <field name="name">Basic Salary</field>
+        <field name="code">BASIC</field>
+        <field name="category_id" ref="rule_category_basic"/>
+        <field name="sequence">10</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+# Get basic salary from contract
+result = contract.wage if contract else 0.0
+        </field>
+        <field name="note">Basic monthly salary from employee contract.</field>
+    </record>
+
+    <record id="rule_gross_salary" model="ph.payroll.rule">
+        <field name="name">Gross Salary</field>
+        <field name="code">GROSS</field>
+        <field name="category_id" ref="rule_category_gross"/>
+        <field name="sequence">100</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+# Sum of basic + allowances
+result = rules.get('BASIC', 0.0) + categories.get('ALW', 0.0)
+        </field>
+        <field name="note">Total gross salary (basic + allowances).</field>
+    </record>
+
+    <record id="rule_sss_employee" model="ph.payroll.rule">
+        <field name="name">SSS - Employee Share</field>
+        <field name="code">SSS_EE</field>
+        <field name="category_id" ref="rule_category_sss"/>
+        <field name="sequence">110</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+# Compute SSS contribution from table
+gross = rules.get('GROSS', 0.0)
+sss = compute_sss(gross)
+result = sss['employee']
+        </field>
+        <field name="note">SSS employee contribution based on gross salary.</field>
+    </record>
+
+    <record id="rule_sss_employer" model="ph.payroll.rule">
+        <field name="name">SSS - Employer Share</field>
+        <field name="code">SSS_ER</field>
+        <field name="category_id" ref="rule_category_sss"/>
+        <field name="sequence">111</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+# Compute SSS employer share (not deducted from employee)
+gross = rules.get('GROSS', 0.0)
+sss = compute_sss(gross)
+result = sss['employer']
+        </field>
+        <field name="note">SSS employer contribution (company expense, not deducted).</field>
+    </record>
+
+    <record id="rule_philhealth_employee" model="ph.payroll.rule">
+        <field name="name">PhilHealth - Employee Share</field>
+        <field name="code">PHILHEALTH_EE</field>
+        <field name="category_id" ref="rule_category_philhealth"/>
+        <field name="sequence">120</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+gross = rules.get('GROSS', 0.0)
+philhealth = compute_philhealth(gross)
+result = philhealth['employee']
+        </field>
+        <field name="note">PhilHealth employee contribution.</field>
+    </record>
+
+    <record id="rule_philhealth_employer" model="ph.payroll.rule">
+        <field name="name">PhilHealth - Employer Share</field>
+        <field name="code">PHILHEALTH_ER</field>
+        <field name="category_id" ref="rule_category_philhealth"/>
+        <field name="sequence">121</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+gross = rules.get('GROSS', 0.0)
+philhealth = compute_philhealth(gross)
+result = philhealth['employer']
+        </field>
+        <field name="note">PhilHealth employer contribution (company expense).</field>
+    </record>
+
+    <record id="rule_pagibig_employee" model="ph.payroll.rule">
+        <field name="name">Pag-IBIG - Employee Share</field>
+        <field name="code">PAGIBIG_EE</field>
+        <field name="category_id" ref="rule_category_pagibig"/>
+        <field name="sequence">130</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+gross = rules.get('GROSS', 0.0)
+pagibig = compute_pagibig(gross)
+result = pagibig['employee']
+        </field>
+        <field name="note">Pag-IBIG employee contribution.</field>
+    </record>
+
+    <record id="rule_pagibig_employer" model="ph.payroll.rule">
+        <field name="name">Pag-IBIG - Employer Share</field>
+        <field name="code">PAGIBIG_ER</field>
+        <field name="category_id" ref="rule_category_pagibig"/>
+        <field name="sequence">131</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+gross = rules.get('GROSS', 0.0)
+pagibig = compute_pagibig(gross)
+result = pagibig['employer']
+        </field>
+        <field name="note">Pag-IBIG employer contribution (company expense).</field>
+    </record>
+
+    <record id="rule_withholding_tax" model="ph.payroll.rule">
+        <field name="name">Withholding Tax</field>
+        <field name="code">TAX</field>
+        <field name="category_id" ref="rule_category_tax"/>
+        <field name="sequence">140</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+# Taxable income = Gross - non-taxable benefits - SSS - PhilHealth - Pag-IBIG
+gross = rules.get('GROSS', 0.0)
+sss_ee = rules.get('SSS_EE', 0.0)
+philhealth_ee = rules.get('PHILHEALTH_EE', 0.0)
+pagibig_ee = rules.get('PAGIBIG_EE', 0.0)
+
+taxable = gross - sss_ee - philhealth_ee - pagibig_ee
+tax = compute_tax(taxable, 'monthly')
+result = tax['tax']
+        </field>
+        <field name="note">Withholding tax computed on taxable income (monthly schedule).</field>
+    </record>
+
+    <record id="rule_net_salary" model="ph.payroll.rule">
+        <field name="name">Net Salary</field>
+        <field name="code">NET</field>
+        <field name="category_id" ref="rule_category_net"/>
+        <field name="sequence">200</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+# Net = Gross - Employee deductions
+gross = rules.get('GROSS', 0.0)
+sss_ee = rules.get('SSS_EE', 0.0)
+philhealth_ee = rules.get('PHILHEALTH_EE', 0.0)
+pagibig_ee = rules.get('PAGIBIG_EE', 0.0)
+tax = rules.get('TAX', 0.0)
+other_ded = categories.get('DED', 0.0)
+
+result = gross - sss_ee - philhealth_ee - pagibig_ee - tax - other_ded
+        </field>
+        <field name="note">Net salary = Gross - all employee deductions.</field>
+    </record>
+</odoo>

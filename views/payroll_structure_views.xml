@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_structure_list" model="ir.ui.view">
+        <field name="name">ph.payroll.structure.list</field>
+        <field name="model">ph.payroll.structure</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" optional="hide"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="structure_type_id"/>
+                <field name="company_id"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_structure_form" model="ir.ui.view">
+        <field name="name">ph.payroll.structure.form</field>
+        <field name="model">ph.payroll.structure</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="structure_type_id"/>
+                            <field name="company_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Rules">
+                            <field name="rule_ids" nolabel="1">
+                                <list>
+                                    <field name="sequence"/>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="category_id"/>
+                                    <field name="active" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Other Input">
+                            <field name="input_type_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Description">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_structure_search" model="ir.ui.view">
+        <field name="name">ph.payroll.structure.search</field>
+        <field name="model">ph.payroll.structure</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="structure_type_id"/>
+                <field name="company_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_structure" model="ir.actions.act_window">
+        <field name="name">Structures</field>
+        <field name="res_model">ph.payroll.structure</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ph_payroll_structure_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create salary structures that group salary rules.
+            </p>
+        </field>
+    </record>
+</odoo>

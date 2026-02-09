@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_rule_parameter_list" model="ir.ui.view">
+        <field name="name">ph.payroll.rule.parameter.list</field>
+        <field name="model">ph.payroll.rule.parameter</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id"/>
+                <field name="date_from"/>
+                <field name="date_to" optional="hide"/>
+                <field name="value_type"/>
+                <field name="value_float" optional="hide"/>
+                <field name="value_char" optional="hide"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_rule_parameter_form" model="ir.ui.view">
+        <field name="name">ph.payroll.rule.parameter.form</field>
+        <field name="model">ph.payroll.rule.parameter</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="value_type"/>
+                        <field name="value_float"/>
+                        <field name="value_char"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_rule_parameter_search" model="ir.ui.view">
+        <field name="name">ph.payroll.rule.parameter.search</field>
+        <field name="model">ph.payroll.rule.parameter</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="company_id"/>
+                <field name="date_from"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_rule_parameter" model="ir.actions.act_window">
+        <field name="name">Rule Parameters</field>
+        <field name="res_model">ph.payroll.rule.parameter</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ph_payroll_rule_parameter_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define effective-dated parameters to be used in salary rule code via <strong>get_rule_param()</strong>.
+            </p>
+        </field>
+    </record>
+</odoo>

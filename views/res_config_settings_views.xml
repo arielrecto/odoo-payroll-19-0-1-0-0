@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ph_payroll" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ph_payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app name="ph_payroll" string="Philippines Payroll" logo="/ph_payroll/static/description/icon.png">
+                    <block title="Payroll Accounting">
+                        <setting string="Salary Expense Account" help="Default expense account for salary journal entries.">
+                            <field name="ph_payroll_salary_expense_account_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="Salary Payable Account" help="Default payable account for salaries.">
+                            <field name="ph_payroll_salary_payable_account_id" options="{'no_create': True}"/>
+                        </setting>
+                    </block>
+
+                    <block title="Salary">
+                        <setting string="Default Salary Structure" help="Default salary structure used for new PH Payroll payslips.">
+                            <field name="ph_payroll_default_structure_id" options="{'no_create': False}"/>
+                        </setting>
+                    </block>
+
+                    <block title="Government Contributions">
+                        <setting string="SSS Expense Account" help="Employer share expense account for SSS.">
+                            <field name="ph_payroll_sss_expense_account_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="SSS Payable Account" help="Liability/payable account for SSS remittances.">
+                            <field name="ph_payroll_sss_payable_account_id" options="{'no_create': True}"/>
+                        </setting>
+
+                        <setting string="Pag-IBIG Expense Account" help="Employer share expense account for Pag-IBIG.">
+                            <field name="ph_payroll_pagibig_expense_account_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="Pag-IBIG Payable Account" help="Liability/payable account for Pag-IBIG remittances.">
+                            <field name="ph_payroll_pagibig_payable_account_id" options="{'no_create': True}"/>
+                        </setting>
+
+                        <setting string="PhilHealth Expense Account" help="Employer share expense account for PhilHealth.">
+                            <field name="ph_payroll_philhealth_expense_account_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting string="PhilHealth Payable Account" help="Liability/payable account for PhilHealth remittances.">
+                            <field name="ph_payroll_philhealth_payable_account_id" options="{'no_create': True}"/>
+                        </setting>
+
+                        <setting string="Withholding Tax Payable Account" help="Liability/payable account for payroll withholding taxes (BIR).">
+                            <field name="ph_payroll_withholding_tax_payable_account_id" options="{'no_create': True}"/>
+                        </setting>
+                    </block>
+
+                    <block title="Info">
+                        <div class="alert alert-info" role="alert">
+                            If this company has no Chart of Accounts yet, the payroll account pickers will remain empty until a COA is installed.
+                        </div>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

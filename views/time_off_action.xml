@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Time Offs action: opens Time Off app if installed; otherwise shows a clear error. -->
+    <record id="action_ph_payroll_time_offs" model="ir.actions.server">
+        <field name="name">Time Offs</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+action = env['ph.payroll.work.entry'].action_open_time_offs_menu()
+]]></field>
+    </record>
+</odoo>

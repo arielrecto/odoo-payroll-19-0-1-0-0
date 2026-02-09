@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_load_contract_template_wizard_form" model="ir.ui.view">
+        <field name="name">ph.payroll.load.contract.template.wizard.form</field>
+        <field name="model">ph.payroll.load.contract.template.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Load a Template">
+                <group>
+                    <field name="employee_id" invisible="1"/>
+                    <field name="template_id"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_load_contract_template_wizard" model="ir.actions.act_window">
+        <field name="name">Load a Template</field>
+        <field name="res_model">ph.payroll.load.contract.template.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

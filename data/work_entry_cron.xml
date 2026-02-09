@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_ph_payroll_generate_work_entries" model="ir.cron">
+        <field name="name">PH Payroll: Generate Work Entries</field>
+        <field name="model_id" ref="model_ph_payroll_work_entry"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_generate_work_entries()</field>
+        <field name="interval_number">6</field>
+        <field name="interval_type">hours</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

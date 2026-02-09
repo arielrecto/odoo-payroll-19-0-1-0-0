@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_contract_template_list" model="ir.ui.view">
+        <field name="name">ph.payroll.contract.template.list</field>
+        <field name="model">ph.payroll.contract.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" optional="hide"/>
+                <field name="job_id" optional="hide"/>
+                <field name="department_id" optional="hide"/>
+                <field name="wage_type"/>
+                <field name="pay_schedule" optional="hide"/>
+                <field name="wage"/>
+                <field name="work_entry_source"/>
+                <field name="calendar_id"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_contract_template_form" model="ir.ui.view">
+        <field name="name">ph.payroll.contract.template.form</field>
+        <field name="model">ph.payroll.contract.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="job_id"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="hr_responsible_id"/>
+                            <field name="analytic_distribution" widget="analytic_distribution"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Salary Information">
+                            <group>
+                                <group>
+                                    <separator string="CONTRACT OVERVIEW"/>
+                                    <group>
+                                        <field name="wage_type"/>
+                                        <field name="pay_schedule"/>
+                                        <field name="wage"/>
+                                        <field name="contract_type_id"/>
+                                        <field name="pay_category_id"/>
+                                    </group>
+
+                                    <separator string="EMPLOYER COSTS"/>
+                                    <group>
+                                        <field name="yearly_cost" readonly="1"/>
+                                        <field name="monthly_cost" readonly="1"/>
+                                        <field name="wage_on_signature"/>
+                                    </group>
+
+                                    <separator string="SCHEDULE"/>
+                                    <group>
+                                        <field name="work_entry_source"/>
+                                        <field name="calendar_id"/>
+                                    </group>
+
+                                    <separator string="POST-TAX DEDUCTIONS"/>
+                                    <group>
+                                        <field name="post_tax_roth_401k_percent"/>
+                                    </group>
+
+                                    <button name="action_open_inputs" type="object" string="+ Add Inputs" class="btn-secondary"/>
+                                </group>
+
+                                <group>
+                                    <separator string="RETIREMENT PLANS"/>
+                                    <group>
+                                        <field name="retirement_401k_percent"/>
+                                        <field name="retirement_matching_percent"/>
+                                        <field name="retirement_matching_yearly_cap_percent"/>
+                                    </group>
+
+                                    <separator string="HEALTH BENEFITS"/>
+                                    <group>
+                                        <field name="benefit_medical"/>
+                                        <field name="benefit_dental"/>
+                                        <field name="benefit_vision"/>
+                                        <field name="benefit_fsa"/>
+                                        <field name="benefit_fsa_dependent_care"/>
+                                        <field name="benefit_hsa"/>
+                                    </group>
+
+                                    <separator string="OTHER BENEFITS"/>
+                                    <group>
+                                        <field name="other_benefit_commuter"/>
+                                    </group>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Signatories">
+                            <field name="signatory_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence" optional="hide"/>
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="employment_type_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_contract_templates" model="ir.actions.act_window">
+        <field name="name">Contract Templates</field>
+        <field name="res_model">ph.payroll.contract.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

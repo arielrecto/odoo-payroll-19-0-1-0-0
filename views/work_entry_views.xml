@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_work_entry_list" model="ir.ui.view">
+        <field name="name">ph.payroll.work.entry.list</field>
+        <field name="model">ph.payroll.work.entry</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state != 'validated'">
+                <field name="employee_id"/>
+                <field name="date_start"/>
+                <field name="date_stop"/>
+                <field name="type_id"/>
+                <field name="kind" optional="hide"/>
+                <field name="duration_hours"/>
+                <field name="state"/>
+                <field name="note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_work_entry_form" model="ir.ui.view">
+        <field name="name">ph.payroll.work.entry.form</field>
+        <field name="model">ph.payroll.work.entry</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_validate" type="object" string="Validate" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state != 'validated'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'"/>
+                    <button name="action_open_time_offs" type="object" string="Time Off" class="btn-secondary" invisible="not employee_id"/>
+                    <button name="action_open_timesheets" type="object" string="Timesheets" class="btn-secondary" invisible="not employee_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validated,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="type_id" required="1"/>
+                            <field name="duration_hours" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="date_start"/>
+                        </group>
+                        <group>
+                            <field name="date_stop"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                    <group>
+                        <field name="source_ref" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_work_entry_search" model="ir.ui.view">
+        <field name="name">ph.payroll.work.entry.search</field>
+        <field name="model">ph.payroll.work.entry</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="type_id"/>
+                <field name="kind"/>
+                <field name="state"/>
+                <filter string="Active" name="active" domain="[('state', '!=', 'cancelled')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_work_entry_calendar" model="ir.ui.view">
+        <field name="name">ph.payroll.work.entry.calendar</field>
+        <field name="model">ph.payroll.work.entry</field>
+        <field name="arch" type="xml">
+            <calendar string="Work Entries" date_start="date_start" date_stop="date_stop" color="employee_id">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="type_id"/>
+                <field name="kind"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_work_entries" model="ir.actions.act_window">
+        <field name="name">Work Entries</field>
+        <field name="res_model">ph.payroll.work.entry</field>
+        <field name="view_mode">gantt,calendar,list,form</field>
+        <field name="search_view_id" ref="view_ph_payroll_work_entry_search"/>
+        <field name="context">{'search_default_active': 1, 'ph_payroll_auto_generate': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create work entries to track attendance, leave, holidays, and overtime.
+            </p>
+            <p>
+                Work entries are used as the basis for payroll calculations.
+            </p>
+        </field>
+    </record>
+</odoo>

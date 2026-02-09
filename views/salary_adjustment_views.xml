@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_salary_adjustment_list" model="ir.ui.view">
+        <field name="name">ph.payroll.salary.adjustment.list</field>
+        <field name="model">ph.payroll.salary.adjustment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="adjustment_type"/>
+                <field name="amount"/>
+                <field name="state"/>
+                <field name="note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_salary_adjustment_form" model="ir.ui.view">
+        <field name="name">ph.payroll.salary.adjustment.form</field>
+        <field name="model">ph.payroll.salary.adjustment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state != 'approved'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="adjustment_type"/>
+                            <field name="amount"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="date_start"/>
+                        </group>
+                        <group>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_salary_adjustment_search" model="ir.ui.view">
+        <field name="name">ph.payroll.salary.adjustment.search</field>
+        <field name="model">ph.payroll.salary.adjustment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="adjustment_type"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_salary_adjustments" model="ir.actions.act_window">
+        <field name="name">Salary Adjustments</field>
+        <field name="res_model">ph.payroll.salary.adjustment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ph_payroll_salary_adjustment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create salary adjustments for recurring allowances or deductions.
+            </p>
+            <p>
+                These can be applied during payroll computation (e.g., bonus, allowance, money recovery).
+            </p>
+        </field>
+    </record>
+</odoo>

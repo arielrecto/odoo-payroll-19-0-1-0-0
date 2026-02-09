@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_contract_template_input_list" model="ir.ui.view">
+        <field name="name">ph.payroll.contract.template.input.list</field>
+        <field name="model">ph.payroll.contract.template.input</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" optional="hide"/>
+                <field name="template_id" optional="hide"/>
+                <field name="input_type_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_contract_template_input_form" model="ir.ui.view">
+        <field name="name">ph.payroll.contract.template.input.form</field>
+        <field name="model">ph.payroll.contract.template.input</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="template_id"/>
+                        <field name="input_type_id"/>
+                        <field name="amount"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_ph_payroll_payslip" model="ir.actions.report">
+        <field name="name">Payslip</field>
+        <field name="model">ph.payroll.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ph_payroll.report_payslip</field>
+        <field name="report_file">ph_payroll.report_payslip</field>
+        <field name="print_report_name">'Payslip - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="model_ph_payroll_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Employee Payslip</h2>
+
+                        <div class="row mt16 mb16">
+                            <div class="col-6">
+                                <strong>Employee</strong>
+                                <br/>
+                                <span t-esc="o.employee_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Period</strong>
+                                <br/>
+                                <span t-esc="o.period_display"/>
+                            </div>
+                        </div>
+
+                        <h3>Worked Days</h3>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th class="text-end">Days</th>
+                                    <th class="text-end">Hours</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.worked_day_ids" t-as="wd">
+                                    <tr>
+                                        <td>
+                                            <span t-esc="wd.name"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="wd.number_of_days"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="wd.number_of_hours"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="wd.amount"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <h3>Salary Computation</h3>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="l">
+                                    <tr>
+                                        <td>
+                                            <span t-esc="l.code"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="l.name"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="l.total"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="row mt16">
+                            <div class="col-6"/>
+                            <div class="col-6">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>
+                                            <strong>Employer Cost</strong>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="o.amount_employer_cost"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Basic Wage</strong>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="o.amount_basic"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Gross Wage</strong>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="o.amount_gross"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Net Wage</strong>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="o.amount_net"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

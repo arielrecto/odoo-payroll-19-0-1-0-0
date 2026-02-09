@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ph_payroll.PhPayrollDashboard">
+        <div class="o_ph_payroll_dashboard o_ph_payroll_dashboard_v2">
+            <div class="o_ph_payroll_dashboard_v2__top">
+                <div class="o_ph_payroll_dashboard_v2__title">
+                    <h1>Payroll Dashboard</h1>
+                </div>
+                <div class="o_ph_payroll_dashboard_v2__controls">
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.load()" t-att-disabled="state.loading">
+                        <i class="fa fa-refresh"/>
+                        Refresh
+                    </button>
+                    <div class="btn-group" role="group" aria-label="Period">
+                        <button type="button" class="btn btn-outline-primary" t-att-class="state.period === 'monthly' ? 'active' : ''" t-on-click="() => this.setPeriod('monthly')" t-att-disabled="state.loading">
+                            Monthly
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" t-att-class="state.period === 'yearly' ? 'active' : ''" t-on-click="() => this.setPeriod('yearly')" t-att-disabled="state.loading">
+                            Annually
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="o_ph_payroll_dashboard_v2__loading">Loading…</div>
+            </t>
+
+            <t t-elif="state.error">
+                <div class="alert alert-danger" role="alert">
+                    Could not load dashboard data. Check the server logs.
+                </div>
+            </t>
+
+            <t t-elif="state.data">
+                <div class="o_ph_payroll_dashboard_v2__grid">
+                    <section class="o_ph_payroll_dashboard_v2__card o_ph_payroll_dashboard_v2__warnings">
+                        <div class="o_ph_payroll_dashboard_v2__card_header">
+                            <h2>Warnings</h2>
+                            <div class="o_ph_payroll_dashboard_v2__card_subtitle">Setup &amp; compliance checks</div>
+                        </div>
+
+                        <t t-if="this.warnings.length">
+                            <div class="o_ph_payroll_dashboard_v2__list">
+                                <t t-foreach="this.warnings" t-as="w" t-key="w.title">
+                                    <button type="button" class="o_ph_payroll_dashboard_v2__row" t-on-click="() => this.doAction(w.action)">
+                                        <span class="o_ph_payroll_dashboard_v2__count" t-att-class="w.level === 'danger' ? 'o_ph_payroll_dashboard_v2__count--danger' : 'o_ph_payroll_dashboard_v2__count--warning'" t-esc="w.count"/>
+                                        <span class="o_ph_payroll_dashboard_v2__label" t-esc="w.title"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="o_ph_payroll_dashboard_v2__empty">No warnings.</div>
+                        </t>
+                    </section>
+
+                    <section class="o_ph_payroll_dashboard_v2__card o_ph_payroll_dashboard_v2__runs">
+                        <div class="o_ph_payroll_dashboard_v2__card_header o_ph_payroll_dashboard_v2__card_header--split">
+                            <div>
+                                <h2>Pay Runs</h2>
+                                <div class="o_ph_payroll_dashboard_v2__card_subtitle">Batches for each payroll period</div>
+                            </div>
+                            <button type="button" class="btn btn-primary" t-on-click="() => this.doAction(this.payRuns.actions.new)">
+                                New
+                            </button>
+                        </div>
+
+                        <t t-if="this.payRuns.recent.length">
+                            <div class="o_ph_payroll_dashboard_v2__runs_list">
+                                <t t-foreach="this.payRuns.recent" t-as="r" t-key="r.id">
+                                    <button type="button" class="o_ph_payroll_dashboard_v2__run" t-on-click="() => this.doAction(r.action)">
+                                        <div class="o_ph_payroll_dashboard_v2__run_title" t-esc="r.name"/>
+                                        <div class="o_ph_payroll_dashboard_v2__run_meta">
+                                            <span t-esc="r.date_from"/>
+ -                                            <span t-esc="r.date_to"/>
+                                            <span class="o_ph_payroll_dashboard_v2__badge" t-esc="r.state"/>
+                                        </div>
+                                    </button>
+                                </t>
+                                <button type="button" class="btn btn-link o_ph_payroll_dashboard_v2__link" t-on-click="() => this.doAction(this.payRuns.actions.open)">
+                                    All
+                                </button>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="o_ph_payroll_dashboard_v2__center_empty">
+                                <div class="o_ph_payroll_dashboard_v2__empty_icon">
+                                    <i class="fa fa-folder-open-o"/>
+                                </div>
+                                <div class="o_ph_payroll_dashboard_v2__empty_title">No Batches Yet</div>
+                            </div>
+                        </t>
+                    </section>
+
+                    <section class="o_ph_payroll_dashboard_v2__card o_ph_payroll_dashboard_v2__note">
+                        <div class="o_ph_payroll_dashboard_v2__tabs">
+                            <span class="o_ph_payroll_dashboard_v2__tab">Note</span>
+                        </div>
+                        <div class="o_ph_payroll_dashboard_v2__note_body" t-out="this.html(state.data.note_html)"/>
+                    </section>
+
+                    <section class="o_ph_payroll_dashboard_v2__card o_ph_payroll_dashboard_v2__chart o_ph_payroll_dashboard_v2__employer">
+                        <div class="o_ph_payroll_dashboard_v2__card_header">
+                            <h2>Employer Cost</h2>
+                            <div class="o_ph_payroll_dashboard_v2__card_subtitle">Gross + employer contributions (SSS/PhilHealth/Pag-IBIG)</div>
+                        </div>
+                        <t t-set="labels" t-value="this.charts.employer_cost.labels"/>
+                        <t t-set="values" t-value="this.charts.employer_cost.values"/>
+                        <t t-set="formatted" t-value="this.charts.employer_cost.formatted"/>
+                        <t t-set="maxv" t-value="Math.max.apply(null, values.length ? values : [0])"/>
+                        <div class="o_ph_payroll_dashboard_v2__bars">
+                            <t t-foreach="labels" t-as="lbl" t-key="lbl">
+                                <t t-set="idx" t-value="labels.indexOf(lbl)"/>
+                                <div class="o_ph_payroll_dashboard_v2__bar_row">
+                                    <div class="o_ph_payroll_dashboard_v2__bar_label" t-esc="lbl"/>
+                                    <div class="o_ph_payroll_dashboard_v2__bar">
+                                        <div class="o_ph_payroll_dashboard_v2__bar_fill" t-att-style="'width:' + this.barPct(values[idx], maxv).toFixed(2) + '%'"/>
+                                    </div>
+                                    <div class="o_ph_payroll_dashboard_v2__bar_value" t-esc="formatted[idx]"/>
+                                </div>
+                            </t>
+                        </div>
+                    </section>
+
+                    <section class="o_ph_payroll_dashboard_v2__card o_ph_payroll_dashboard_v2__chart o_ph_payroll_dashboard_v2__employees">
+                        <div class="o_ph_payroll_dashboard_v2__card_header">
+                            <h2>Employee Count</h2>
+                            <div class="o_ph_payroll_dashboard_v2__card_subtitle">Employees included in confirmed payslips</div>
+                        </div>
+                        <t t-set="labels2" t-value="this.charts.employee_count.labels"/>
+                        <t t-set="values2" t-value="this.charts.employee_count.values"/>
+                        <t t-set="maxv2" t-value="Math.max.apply(null, values2.length ? values2 : [0])"/>
+                        <div class="o_ph_payroll_dashboard_v2__bars">
+                            <t t-foreach="labels2" t-as="lbl" t-key="lbl">
+                                <t t-set="idx" t-value="labels2.indexOf(lbl)"/>
+                                <div class="o_ph_payroll_dashboard_v2__bar_row">
+                                    <div class="o_ph_payroll_dashboard_v2__bar_label" t-esc="lbl"/>
+                                    <div class="o_ph_payroll_dashboard_v2__bar">
+                                        <div class="o_ph_payroll_dashboard_v2__bar_fill o_ph_payroll_dashboard_v2__bar_fill--alt" t-att-style="'width:' + this.barPct(values2[idx], maxv2).toFixed(2) + '%'"/>
+                                    </div>
+                                    <div class="o_ph_payroll_dashboard_v2__bar_value" t-esc="values2[idx]"/>
+                                </div>
+                            </t>
+                        </div>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

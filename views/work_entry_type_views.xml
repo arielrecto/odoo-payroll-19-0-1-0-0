@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_work_entry_type_list" model="ir.ui.view">
+        <field name="name">ph.payroll.work.entry.type.list</field>
+        <field name="model">ph.payroll.work.entry.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" optional="hide"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="kind"/>
+                <field name="is_paid"/>
+                <field name="company_id"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_work_entry_type_form" model="ir.ui.view">
+        <field name="name">ph.payroll.work.entry.type.form</field>
+        <field name="model">ph.payroll.work.entry.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="is_paid"/>
+                            <field name="company_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_work_entry_type_search" model="ir.ui.view">
+        <field name="name">ph.payroll.work.entry.type.search</field>
+        <field name="model">ph.payroll.work.entry.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="kind"/>
+                <field name="is_paid"/>
+                <field name="company_id"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_work_entry_type" model="ir.actions.act_window">
+        <field name="name">Work Entry Types</field>
+        <field name="res_model">ph.payroll.work.entry.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ph_payroll_work_entry_type_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure types used by Work Entries (attendance, leave, holiday, overtime).
+            </p>
+        </field>
+    </record>
+</odoo>

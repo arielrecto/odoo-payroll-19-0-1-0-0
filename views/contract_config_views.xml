@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ph_payroll_employment_type_list" model="ir.ui.view">
+        <field name="name">ph.payroll.employment.type.list</field>
+        <field name="model">ph.payroll.employment.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_contract_type_list" model="ir.ui.view">
+        <field name="name">ph.payroll.contract.type.list</field>
+        <field name="model">ph.payroll.contract.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ph_payroll_pay_category_list" model="ir.ui.view">
+        <field name="name">ph.payroll.pay.category.list</field>
+        <field name="model">ph.payroll.pay.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ph_payroll_employment_types" model="ir.actions.act_window">
+        <field name="name">Employment Types</field>
+        <field name="res_model">ph.payroll.employment.type</field>
+        <field name="view_mode">list</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_ph_payroll_contract_types" model="ir.actions.act_window">
+        <field name="name">Contract Types</field>
+        <field name="res_model">ph.payroll.contract.type</field>
+        <field name="view_mode">list</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_ph_payroll_pay_categories" model="ir.actions.act_window">
+        <field name="name">Pay Categories</field>
+        <field name="res_model">ph.payroll.pay.category</field>
+        <field name="view_mode">list</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>
